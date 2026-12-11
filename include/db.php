@@ -1,14 +1,13 @@
 <?php
+// Database credentials are read from environment variables.
+// Never commit real credentials to the repository.
+$db_name = getenv('DB_NAME') ?: 'bin';
+$user_name = getenv('DB_USER') ?: 'root';
+$user_pass = getenv('DB_PASS') ?: '';
+$db_host = getenv('DB_HOST') ?: 'localhost';
 
-$db_name='frsiv_24886366_bin';
-$user_name='frsiv_24886366';
-$user_pass='singh1919@';
-$db_host='sql209.freesite.vip';
+$conn = mysqli_connect($db_host, $user_name, $user_pass, $db_name);
 
-$conn=mysqli_connect($db_host,$user_name,$user_pass,$db_name);
-
-if (!$conn){
-    die(mysqli_error($conn));
+if (!$conn) {
+    die(mysqli_connect_error());
 }
-
-?>
